@@ -12,7 +12,9 @@ import {
 import { hiddenQuestion } from "./hidden-question.js";
 import { exitWithError, type Parsed, USAGE } from "./parse.js";
 
-const DECRYPT_REGEX = /^ {2}var CONFIG = ({.+})?;$/m;
+// Secret files embed CONFIG as a JSON string literal. Files generated before
+// the fix for #69 embed raw JSON in backticks, so read both.
+const CONFIG_REGEX = /^ {2}var CONFIG = (?:`({.+})`|("{.+}"));$/m;
 const PASSWORD_INVALID = "Password invalid.";
 
 type ValidateRes = string | (WithPassword & Readonly<{ config: Config }>);
@@ -71,10 +73,8 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
     errors.push(`File '${file}' not found.`);
   }
 
-  const matches = DECRYPT_REGEX.exec(await fs.readFile(file ?? "", "utf-8"));
-
   const UNSUPPORTED = `File '${file}' is an unsupported format.`;
-  const config = strToConfig(matches?.[1]);
+  const config = readConfig(await fs.readFile(file ?? "", "utf-8"));
   if (config == null) errors.push(UNSUPPORTED);
 
   const error = errors.filter((error) => error != null).join("\n");
@@ -95,4 +95,15 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
   if (passwordError) return passwordError;
 
   return { config, password };
+}
+
+function readConfig(html: string): Config | undefined {
+  const matches = CONFIG_REGEX.exec(html);
+  if (!matches) return undefined;
+
+  try {
+    return strToConfig(matches[1] ?? JSON.parse(matches[2]));
+  } catch {
+    return undefined;
+  }
 }

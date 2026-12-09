@@ -40,17 +40,24 @@ export function templateSecret(req: TemplateSecretReq): string {
     payloads: req.payloads.map(cipherPayloadToPayload),
   };
 
-  return req.html.replace("/*{.STYLE}*/", req.css).replace(
-    "/*{.SCRIPT}*/",
-    req.js
-      .replace("})();", "")
-      .replace(
-        `"use strict";
-(() => {`,
-        "",
-      )
-      .replace(`"{.CONFIG}"`, JSON.stringify(JSON.stringify(config))),
+  // Escaping `<` keeps a `</script>` in the hint from closing the script.
+  const configLiteral = JSON.stringify(JSON.stringify(config)).replaceAll(
+    "<",
+    "\\u003c",
   );
+  const js = req.js
+    .replace("})();", "")
+    .replace(
+      `"use strict";
+(() => {`,
+      "",
+    )
+    .replace(`"{.CONFIG}"`, () => configLiteral);
+  // Function replacements insert their text as is; a string replacement
+  // would expand `$'` and similar patterns typed into the hint.
+  return req.html
+    .replace("/*{.STYLE}*/", () => req.css)
+    .replace("/*{.SCRIPT}*/", () => js);
 }
 
 export function strToConfig(payload?: string | StrConfig): Config | undefined {
