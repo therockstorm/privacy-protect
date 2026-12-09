@@ -1,4 +1,3 @@
-import { webcrypto } from "crypto";
 import { promises as fs, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -64,7 +63,7 @@ export async function encryptCli(req: Parsed) {
       iv: random(keyLen),
       salt: random(keyLen),
     })),
-    subtle: webcrypto.subtle as SubtleCrypto,
+    subtle: crypto.subtle,
   });
 
   const file =
@@ -196,5 +195,5 @@ async function validatePath(path: string): Promise<OutType> {
 }
 
 function random(length: number) {
-  return webcrypto.getRandomValues(new Uint8Array(length));
+  return crypto.getRandomValues(new Uint8Array(length));
 }

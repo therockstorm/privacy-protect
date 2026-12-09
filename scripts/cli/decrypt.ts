@@ -1,4 +1,3 @@
-import { webcrypto } from "crypto";
 import { promises as fs, writeFileSync } from "fs";
 
 import type { WithPassword } from "../../src/lib/constants.js";
@@ -30,7 +29,7 @@ export async function decryptCli(req: Parsed) {
       await decrypt({
         ...config,
         payloads: config.payloads.map((p) => ({ ...p, password })),
-        subtle: webcrypto.subtle as SubtleCrypto,
+        subtle: crypto.subtle,
       })
     ).filter((r) => nonNull(r.cipherText))[0];
   } catch {
