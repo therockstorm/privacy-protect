@@ -1,4 +1,3 @@
-import { webcrypto } from "crypto";
 import { promises as fs, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -27,7 +26,7 @@ const ASSET_DIR = join(
   "..",
   "..",
   "src",
-  "assets"
+  "assets",
 );
 
 const OUT_TYPE = {
@@ -54,8 +53,8 @@ export async function encryptCli(req: Parsed) {
   const { hint, out, payloads } = validated;
   const [css, html, js] = await Promise.all(
     ["template.css", "template.html", "template.js"].map((asset) =>
-      fs.readFile(join(ASSET_DIR, asset), "utf-8")
-    )
+      fs.readFile(join(ASSET_DIR, asset), "utf-8"),
+    ),
   );
   const { keyLen } = ENCRYPTION_CONFIG;
   const encryptRes = await encryptBySecretType({
@@ -64,7 +63,7 @@ export async function encryptCli(req: Parsed) {
       iv: random(keyLen),
       salt: random(keyLen),
     })),
-    subtle: webcrypto.subtle,
+    subtle: crypto.subtle,
   });
 
   const file =
@@ -77,7 +76,7 @@ export async function encryptCli(req: Parsed) {
       js,
       passwordHint: hint,
       payloads: encryptRes,
-    })
+    }),
   );
   console.log(`Wrote file '${file}'.`);
 }
@@ -107,9 +106,9 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
           lenient,
           secretType,
           val: { path: file, size: (await fs.lstat(file)).size },
-        })
+        }),
       );
-    } catch (error) {
+    } catch {
       errors.push(`File '${file}' not found.`);
     }
   } else {
@@ -117,7 +116,7 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
   }
 
   errors.push(
-    validateMessage({ lenient: true, secretType, val: deniableMessage })
+    validateMessage({ lenient: true, secretType, val: deniableMessage }),
   );
 
   const error = errors.filter((error) => error != null).join("\n");
@@ -161,7 +160,7 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
           {
             fileExtension: file.split(".").pop(),
             password: pw,
-            plainText: await fs.readFile(file),
+            plainText: new Uint8Array(await fs.readFile(file)).buffer,
             secretType,
           },
         ],
@@ -196,5 +195,5 @@ async function validatePath(path: string): Promise<OutType> {
 }
 
 function random(length: number) {
-  return webcrypto.getRandomValues(new Uint8Array(length));
+  return crypto.getRandomValues(new Uint8Array(length));
 }

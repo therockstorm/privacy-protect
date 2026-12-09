@@ -1,28 +1,28 @@
 <script lang="ts">
-  import Button from "$components/Button.svelte";
-  import FileUpload from "$components/inputs/FileUpload.svelte";
-  import Input from "$components/inputs/Input.svelte";
-  import PasswordTrail from "$components/inputs/PasswordTrail.svelte";
-  import RadioGroup from "$components/inputs/RadioGroup.svelte";
-  import TextArea from "$components/inputs/TextArea.svelte";
-  import Prose from "$components/Prose.svelte";
-  import Well from "$components/Well.svelte";
+  import Button from "#components/Button.svelte";
+  import FileUpload from "#components/inputs/FileUpload.svelte";
+  import Input from "#components/inputs/Input.svelte";
+  import PasswordTrail from "#components/inputs/PasswordTrail.svelte";
+  import RadioGroup from "#components/inputs/RadioGroup.svelte";
+  import TextArea from "#components/inputs/TextArea.svelte";
+  import Prose from "#components/Prose.svelte";
+  import Well from "#components/Well.svelte";
   import {
     ENCRYPTION_CONFIG,
     SECRET_TYPES,
     secretTypes,
     type WithPassword,
     type WithPlainText,
-  } from "$lib/constants.js";
-  import { encryptBySecretType } from "$lib/encrypt.js";
-  import { SITE_TITLE, SITE_URL } from "$lib/seo.js";
-  import { getFileName, templateSecret } from "$lib/template-secret.js";
+  } from "#lib/constants.js";
+  import { encryptBySecretType } from "#lib/encrypt.js";
+  import { SITE_TITLE, SITE_URL } from "#lib/seo.js";
+  import { getFileName, templateSecret } from "#lib/template-secret.js";
   import {
     MAX_FILE_SIZE_MB,
     validateFile,
     validateMessage,
     validatePassword,
-  } from "$lib/validators.js";
+  } from "#lib/validators.js";
 
   import css from "../assets/template.css?raw";
   import html from "../assets/template.html?raw";
@@ -88,7 +88,7 @@
         js,
         passwordHint,
         payloads,
-      })
+      }),
     );
 
     loading = false;
@@ -136,7 +136,7 @@
     passwordHint = "";
   }
 
-  function random(length: number): Uint8Array {
+  function random(length: number): Uint8Array<ArrayBuffer> {
     return window.crypto.getRandomValues(new Uint8Array(length));
   }
 </script>
@@ -164,9 +164,9 @@
       Are you a developer? It's
       <a href="https://github.com/therockstorm/privacy-protect">open-source</a>
       and includes a
-      <a href="https://github.com/therockstorm/privacy-protect#cli"
-        >command-line interface (CLI)</a
-      >.
+      <a href="https://github.com/therockstorm/privacy-protect#cli">
+        command-line interface (CLI)
+      </a>.
     </p>
     <p>
       Your secret is safe; <strong>it never leaves your device</strong>.
@@ -201,8 +201,10 @@
         <li>Click <strong>Reveal secret</strong>.</li>
       </ol>
       Here are examples of a PrivacyProtected{" "}<a
-        href="/example-message.html">message</a
+        href="/example-message.html"
       >
+        message
+      </a>
       and <a href="/example-image.html">image file</a>. Try "dog" for the
       password.
     </details>
@@ -265,9 +267,9 @@
       </div>
 
       <div class="pt-5 flex justify-end">
-        <Button disabled={loading} {loading} on:click={concealSecret}
-          >Conceal and download secret</Button
-        >
+        <Button disabled={loading} {loading} on:click={concealSecret}>
+          Conceal and download secret
+        </Button>
       </div>
     </form>
   </Well>

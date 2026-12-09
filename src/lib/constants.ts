@@ -17,7 +17,10 @@ export type ValueOf<T> = T[keyof T];
 
 export type WithCipherText<T = ArrayBuffer> = Readonly<{ cipherText: T }>;
 
-export type WithIvSalt<T = Uint8Array> = Readonly<{ iv: T; salt: T }>;
+export type WithIvSalt<T = Uint8Array<ArrayBuffer>> = Readonly<{
+  iv: T;
+  salt: T;
+}>;
 
 export type WithPassword = Readonly<{ password: string }>;
 

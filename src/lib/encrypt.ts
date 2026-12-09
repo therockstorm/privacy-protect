@@ -32,7 +32,7 @@ export function encryptBySecretType({
         secretType,
       };
       return secretType === SECRET_TYPES.file ? { ...res, fileExtension } : res;
-    })
+    }),
   );
 }
 
@@ -52,19 +52,19 @@ async function encryptOne({
     toUint8Array(password),
     { name: pbkdf2 },
     false,
-    ["deriveKey"]
+    ["deriveKey"],
   );
   const derivedKey = await subtle.deriveKey(
     { hash, iterations, name: pbkdf2, salt },
     importedKey,
     { length: keyLen * 8, name: aesGcm },
     false,
-    ["encrypt"]
+    ["encrypt"],
   );
   const data = isString(plainText) ? toUint8Array(plainText) : plainText;
   return subtle.encrypt({ iv, name: aesGcm }, derivedKey, data);
 }
 
-function toUint8Array(val?: string): Uint8Array {
+function toUint8Array(val?: string): Uint8Array<ArrayBuffer> {
   return new TextEncoder().encode(val);
 }

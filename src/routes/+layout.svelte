@@ -1,9 +1,8 @@
 <script lang="ts">
   import "../app.css";
-  import "prismjs/themes/prism-okaidia.css";
 
-  import Footer from "$components/Footer.svelte";
-  import Header from "$components/Header.svelte";
+  import Footer from "#components/Footer.svelte";
+  import Header from "#components/Header.svelte";
 </script>
 
 <svelte:head>

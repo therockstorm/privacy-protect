@@ -24,7 +24,7 @@ export function validateMessage(req: Validator<string>): string | undefined {
 }
 
 export function validateFile(
-  req: Validator<Readonly<{ path?: string; size: number }>>
+  req: Validator<Readonly<{ path?: string; size: number }>>,
 ): string | undefined {
   const match = req.secretType === SECRET_TYPES.file;
   const name = "File";

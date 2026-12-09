@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CloudArrowUp from "$icons/cloud-arrow-up-thin.svg?component";
+  import CloudArrowUp from "#icons/cloud-arrow-up-thin.svg?component";
 
   export let error = "";
   export let files: FileList | undefined;

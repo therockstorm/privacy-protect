@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { toId } from "$lib/mappers.js";
+  import { toId } from "#lib/mappers.js";
 
   export let error = "";
   export let hideLabel = false;
@@ -25,8 +25,7 @@
       name={id}
       rows="4"
       bind:value
-      {...$$restProps}
-    />
+      {...$$restProps}></textarea>
   </div>
 
   {#if isError}

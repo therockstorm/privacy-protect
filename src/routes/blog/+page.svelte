@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Card from "$components/Card.svelte";
-  import Prose from "$components/Prose.svelte";
-  import { formatDate } from "$lib/date.js";
-  import { SITE_TITLE, SITE_URL } from "$lib/seo.js";
+  import Card from "#components/Card.svelte";
+  import Prose from "#components/Prose.svelte";
+  import { formatDate } from "#lib/date.js";
+  import { SITE_TITLE, SITE_URL } from "#lib/seo.js";
 
   import type { PageData } from "./$types.js";
 

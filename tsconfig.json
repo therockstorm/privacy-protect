@@ -1,11 +1,9 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   "compilerOptions": {
     "allowJs": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
     "noUnusedLocals": true,
@@ -15,23 +13,6 @@
     "sourceMap": true,
     "strict": true
   },
-  "include": [
-    "./.svelte-kit/ambient.d.ts",
-    "./.svelte-kit/types/**/$types.d.ts",
-    "./vite.config.ts",
-    "./src/**/*.js",
-    "./src/**/*.ts",
-    "./src/**/*.svelte",
-    "./src/**/*.js",
-    "./src/**/*.ts",
-    "./src/**/*.svelte",
-    "./tests/**/*.js",
-    "./tests/**/*.ts",
-    "./tests/**/*.svelte",
-    "./scripts/**/*.ts"
-  ],
-  "ts-node": {
-    "esm": true,
-    "files": true
-  }
+  "include": ["src", "scripts", "cli.ts", "vite.config.js"],
+  "exclude": ["src/assets/template.js"]
 }

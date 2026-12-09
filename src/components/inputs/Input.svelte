@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { toId } from "$lib/mappers.js";
+  import { toId } from "#lib/mappers.js";
 
   export let error = "";
   export let label: string;
@@ -7,7 +7,7 @@
   export let value: string | null;
 
   function onInput(
-    e: Event & { currentTarget: EventTarget & HTMLInputElement }
+    e: Event & { currentTarget: EventTarget & HTMLInputElement },
   ) {
     value = e.currentTarget?.value;
   }
@@ -34,10 +34,10 @@
         $$slots.lead && $$slots.trail
           ? ""
           : $$slots.lead
-          ? "rounded-r-md"
-          : $$slots.trail
-          ? "rounded-l-md"
-          : "rounded-md"
+            ? "rounded-r-md"
+            : $$slots.trail
+              ? "rounded-l-md"
+              : "rounded-md"
       } flex-1 text-sm z-10`}
       {id}
       name={id}

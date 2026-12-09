@@ -47,9 +47,9 @@ export function templateSecret(req: TemplateSecretReq): string {
       .replace(
         `"use strict";
 (() => {`,
-        ""
+        "",
       )
-      .replace(`"{.CONFIG}"`, "`" + JSON.stringify(config) + "`")
+      .replace(`"{.CONFIG}"`, "`" + JSON.stringify(config) + "`"),
   );
 }
 
@@ -62,7 +62,7 @@ export function strToConfig(payload?: string | StrConfig): Config | undefined {
       ...config,
       payloads: config.payloads.map(payloadToCipherPayload),
     };
-  } catch (error) {
+  } catch {
     return undefined;
   }
 }
@@ -70,7 +70,7 @@ export function strToConfig(payload?: string | StrConfig): Config | undefined {
 function payloadToCipherPayload(payload: Payload): CipherPayload {
   return {
     ...payload,
-    cipherText: hexStrToBytes(payload.cipherText),
+    cipherText: hexStrToBytes(payload.cipherText).buffer,
     iv: hexStrToBytes(payload.iv),
     salt: hexStrToBytes(payload.salt),
   };
@@ -88,11 +88,11 @@ function cipherPayloadToPayload(payload: CipherPayload): Payload {
 function bytesToHexStr(bytes: Uint8Array | ArrayBuffer): string {
   return Array.from(
     bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : bytes,
-    (byte) => ("0" + (byte & 0xff).toString(16)).slice(-2)
+    (byte) => ("0" + (byte & 0xff).toString(16)).slice(-2),
   ).join("");
 }
 
-function hexStrToBytes(hex: string): Uint8Array {
+function hexStrToBytes(hex: string): Uint8Array<ArrayBuffer> {
   const bytes = [];
   for (let c = 0; c < hex.length; c += 2) {
     bytes.push(parseInt(hex.substring(c, c + 2), 16));
