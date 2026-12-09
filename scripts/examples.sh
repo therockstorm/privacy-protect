@@ -20,6 +20,9 @@ EOM
   ./cli.ts encrypt -f ./scripts/example.gif --hint "$hint" $image_path -p $password
   sed -i '' 's|<!-- CANONICAL -->|<meta property="og:url" content="https://www.privacyprotect.dev/example-image.html" />\n    <link rel="canonical" href="https://www.privacyprotect.dev/example-image.html" />|' $image_path
 
+  # The examples are public demo pages, so keep them indexable.
+  sed -i '' '/<meta name="robots"/d' $message_path $image_path
+
   ./cli.ts decrypt $message_path -p $password
   ./cli.ts decrypt $image_path -p $password
 
