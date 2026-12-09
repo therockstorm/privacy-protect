@@ -20,7 +20,6 @@ const ELS: Record<string, HTMLElement | null> = {
   pwHintDiv: null,
   pwShow: null,
   revealBtn: null,
-  saveBtn: null,
 };
 const els = ELS as Record<string, HTMLInputElement>;
 let showPassword = false;
@@ -96,8 +95,8 @@ export async function revealSecret(e?: Event) {
     const data = fn.isImg
       ? `data:image/${fn.ext};base64,${b64}`
       : `data:application/octet-stream;base64,${b64}`;
-    els.saveBtn.classList.remove(CLS.hidden);
-    els.saveBtn.innerHTML = `Save ${fn.name}`;
+    els.file.classList.remove(CLS.hidden);
+    els.file.textContent = `Save ${fn.name}`;
     els.file.setAttribute("download", fn.name);
     els.file.setAttribute("href", data);
     if (fn.isImg) {

@@ -29,8 +29,8 @@
       <a href="https://plausible.io/privacy-focused-web-analytics">
         Plausible
       </a>{" "}
-      for privacy-focused website usage. We don
-      {"'"}t collect or track anything else. Privacy is important.
+      for privacy-focused website usage. We don't collect or track anything else.
+      Privacy is important.
     </p>
     <h2>Terms of service</h2>
     <small>Updated 2023-01-25</small>

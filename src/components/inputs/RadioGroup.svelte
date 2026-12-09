@@ -16,7 +16,7 @@
   <label for={id}>{label}</label>
   <fieldset {id} class="mt-4">
     <legend class="sr-only">{label}</legend>
-    <div class="space-y-4 flex items-center space-y-0 space-x-10">
+    <div class="flex items-center space-x-10">
       {#each values as v (v)}
         <div class="flex items-center">
           <input
