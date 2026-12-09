@@ -30,10 +30,10 @@ export async function decryptCli(req: Parsed) {
       await decrypt({
         ...config,
         payloads: config.payloads.map((p) => ({ ...p, password })),
-        subtle: webcrypto.subtle,
+        subtle: webcrypto.subtle as SubtleCrypto,
       })
     ).filter((r) => nonNull(r.cipherText))[0];
-  } catch (error) {
+  } catch {
     exitWithError(PASSWORD_INVALID);
   }
 
@@ -47,7 +47,6 @@ export async function decryptCli(req: Parsed) {
   } else console.error(`Invalid secret type ${res.secretType}`);
 }
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
 async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
   if (positionals.length > 2 || values.help) return USAGE.decrypt;
 
@@ -55,7 +54,7 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
   const lenient = false;
   if ((!values.file && !positionals[1]) || (values.file && positionals[1])) {
     errors.push(
-      `Either --file option or [FILE] argument required, but not both.`
+      `Either --file option or [FILE] argument required, but not both.`,
     );
   }
 
@@ -67,9 +66,9 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
         lenient,
         secretType,
         val: { path: file, size: (await fs.lstat(file)).size },
-      })
+      }),
     );
-  } catch (error) {
+  } catch {
     errors.push(`File '${file}' not found.`);
   }
 
@@ -87,7 +86,7 @@ async function validate({ positionals, values }: Parsed): Promise<ValidateRes> {
     (await hiddenQuestion(
       config.passwordHint
         ? `${config.passwordHint}\n\nPassword: `
-        : "Password: "
+        : "Password: ",
     ));
   const passwordError = validatePassword({
     lenient,

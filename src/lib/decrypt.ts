@@ -38,7 +38,7 @@ export function decrypt(req: DecryptReq): Promise<DecryptRes[]> {
           payload,
           subtle: req.subtle,
         });
-      } catch (error) {
+      } catch {
         // Ignore
       }
       return {
@@ -46,7 +46,7 @@ export function decrypt(req: DecryptReq): Promise<DecryptRes[]> {
         fileExtension: payload.fileExtension,
         secretType: payload.secretType,
       };
-    })
+    }),
   );
 }
 
@@ -56,7 +56,7 @@ async function decryptOne(req: DecryptOneReq) {
     new TextEncoder().encode(req.payload.password),
     { name: req.keyDerivationAlgo },
     false,
-    ["deriveKey"]
+    ["deriveKey"],
   );
   const derivedKey = await req.subtle.deriveKey(
     {
@@ -68,11 +68,11 @@ async function decryptOne(req: DecryptOneReq) {
     importedKey,
     { length: req.keyLen * 8, name: req.encryptionAlgo },
     false,
-    ["decrypt"]
+    ["decrypt"],
   );
   return req.subtle.decrypt(
     { iv: req.payload.iv, name: req.encryptionAlgo },
     derivedKey,
-    req.payload.cipherText
+    req.payload.cipherText,
   );
 }

@@ -1,7 +1,7 @@
 <script>
-  import Prose from "$components/Prose.svelte";
-  import { formatDate } from "$lib/date";
-  import { SITE_TITLE, SITE_URL } from "$lib/seo";
+  import Prose from "#components/Prose.svelte";
+  import { formatDate } from "#lib/date.js";
+  import { SITE_TITLE, SITE_URL } from "#lib/seo.js";
 
   export let date;
   export let description;

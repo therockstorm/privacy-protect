@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Prose from "$components/Prose.svelte";
-  import { SITE_TITLE, SITE_URL } from "$lib/seo.js";
+  import Prose from "#components/Prose.svelte";
+  import { SITE_TITLE, SITE_URL } from "#lib/seo.js";
 
   const title = "Privacy and Terms";
   const fullTitle = `${title} - ${SITE_TITLE}`;
@@ -51,8 +51,10 @@
     <h3>Privacy policy</h3>
     <p>
       Before you continue using our website, we advise you to read our <a
-        href={url}>privacy policy</a
-      >.
+        href={url}
+      >
+        privacy policy
+      </a>.
     </p>
 
     <h3>Age restriction</h3>

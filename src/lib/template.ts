@@ -73,7 +73,7 @@ export async function revealSecret(e?: Event) {
       })
     ).filter((r) => nonNull(r.cipherText))[0];
     els.pw.value = "";
-  } catch (error) {
+  } catch {
     inputError(els.pw, els.pwError, "Password invalid.");
     return;
   } finally {
@@ -90,7 +90,7 @@ export async function revealSecret(e?: Event) {
     const fn = toFileName(res.fileExtension);
     const content = new Uint8Array(res.cipherText).reduce(
       (a, b) => a + String.fromCharCode(b),
-      ""
+      "",
     );
     const b64 = btoa(content);
     const data = fn.isImg
@@ -109,14 +109,10 @@ export async function revealSecret(e?: Event) {
 
 function setLoading(loading: boolean) {
   els.revealBtn.disabled = loading;
-  loading
-    ? els.revealBtn.classList.add(CLS.animate)
-    : els.revealBtn.classList.remove(CLS.animate);
+  els.revealBtn.classList.toggle(CLS.animate, loading);
 }
 
 function inputError(el: HTMLElement, errorEl: HTMLElement, error: string) {
   errorEl.innerHTML = error;
-  error
-    ? el.classList.add(CLS.inputError)
-    : el.classList.remove(CLS.inputError);
+  el.classList.toggle(CLS.inputError, Boolean(error));
 }

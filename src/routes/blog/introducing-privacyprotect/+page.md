@@ -9,7 +9,7 @@ slug: "introducing-privacyprotect"
 ---
 
 <script lang="ts">
-import Figure from '$components/Figure.svelte'
+import Figure from '#components/Figure.svelte'
 import example from "./example.png";
 </script>
 

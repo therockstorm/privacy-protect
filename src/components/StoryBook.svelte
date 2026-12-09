@@ -1,11 +1,11 @@
 <script lang="ts">
-  import Button from "$components/Button.svelte";
-  import FileUpload from "$components/inputs/FileUpload.svelte";
-  import Input from "$components/inputs/Input.svelte";
-  import Lead from "$components/inputs/Lead.svelte";
-  import RadioGroup from "$components/inputs/RadioGroup.svelte";
-  import TextArea from "$components/inputs/TextArea.svelte";
-  import Trail from "$components/inputs/Trail.svelte";
+  import Button from "#components/Button.svelte";
+  import FileUpload from "#components/inputs/FileUpload.svelte";
+  import Input from "#components/inputs/Input.svelte";
+  import Lead from "#components/inputs/Lead.svelte";
+  import RadioGroup from "#components/inputs/RadioGroup.svelte";
+  import TextArea from "#components/inputs/TextArea.svelte";
+  import Trail from "#components/inputs/Trail.svelte";
 
   const error = "Item must be at least 4 characters.";
   const values = ["A", "B", "C"];

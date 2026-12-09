@@ -52,12 +52,12 @@ Commands:
 };
 
 type Values = {
-  deniableMessage: string | undefined;
-  file: string | undefined;
-  help: boolean | undefined;
-  hint: string | undefined;
-  message: string | undefined;
-  password: string | undefined;
+  deniableMessage?: string | undefined;
+  file?: string | undefined;
+  help?: boolean | undefined;
+  hint?: string | undefined;
+  message?: string | undefined;
+  password?: string | undefined;
 };
 
 export type Parsed = Readonly<{ positionals: string[]; values: Values }>;
@@ -76,7 +76,7 @@ export function parse(): Parsed {
         password: { short: "p", type: "string" },
       },
     });
-  } catch (error) {
+  } catch {
     exitWithError(USAGE.global);
   }
 }
