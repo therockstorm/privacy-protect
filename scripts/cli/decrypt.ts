@@ -12,9 +12,9 @@ import {
 import { hiddenQuestion } from "./hidden-question.js";
 import { exitWithError, type Parsed, USAGE } from "./parse.js";
 
-// Secret files embed CONFIG as a JSON string literal. Files generated before
-// the fix for #69 embed raw JSON in backticks, so read both.
-const CONFIG_REGEX = /^ {2}var CONFIG = (?:`({.+})`|("{.+}"));$/m;
+// Secret files embed CONFIG as a JSON string literal. Older files embed raw
+// JSON, bare (before October 2023) or in backticks (until the fix for #69).
+const CONFIG_REGEX = /^ {2}var CONFIG = (?:`?({.+})`?|("{.+}"));$/m;
 const PASSWORD_INVALID = "Password invalid.";
 
 type ValidateRes = string | (WithPassword & Readonly<{ config: Config }>);
